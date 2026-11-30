@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = BASE_DIR / "ci_artifacts"
@@ -22,12 +22,12 @@ def get_py() -> str:
 
 
 # Тапсырма 7, 8, 9, 10, 11, 17, 18: Толық CI/CD Pipeline орындаушы қозғалтқыш
-def execute_pipeline(run_label: str = "Run #1", intentional_bug: bool = False) -> Dict[str, Any]:
+def execute_pipeline(run_label: str = "Run #1", intentional_bug: bool = False) -> dict[str, Any]:
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     py = get_py()
     env = os.environ.copy()
     env["CI_INTENTIONAL_BUG"] = "1" if intentional_bug else "0"
-    stages: List[Dict[str, Any]] = []
+    stages: list[dict[str, Any]] = []
     t_pipeline = time.perf_counter()
 
     # 1. Build Stage

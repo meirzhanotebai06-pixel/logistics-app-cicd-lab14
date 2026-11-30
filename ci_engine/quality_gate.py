@@ -4,7 +4,6 @@ import json
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = BASE_DIR / "ci_artifacts"
@@ -16,7 +15,7 @@ def evaluate_quality_gate(
     min_pylint_score: float = 9.0,
     pylint_score: float = 10.0,
     ruff_errors: int = 0,
-) -> Dict[str, object]:
+) -> dict[str, object]:
     junit_path = ARTIFACTS_DIR / "junit_report.xml"
     cov_path = ARTIFACTS_DIR / "coverage.json"
     bandit_path = ARTIFACTS_DIR / "bandit_report.json"
