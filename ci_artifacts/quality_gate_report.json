@@ -1,0 +1,41 @@
+{
+  "quality_gate_status": "PASSED",
+  "total_tests": 15,
+  "failed_tests": 0,
+  "coverage_percent": 98.61,
+  "pylint_score": 10.0,
+  "ruff_errors": 0,
+  "security_issues": 0,
+  "checks": [
+    {
+      "metric": "Unit Test Failures == 0",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "metric": "Test Coverage >= 85%",
+      "actual": 98.61,
+      "threshold": 85.0,
+      "passed": true
+    },
+    {
+      "metric": "Ruff Linter Errors == 0",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "metric": "Bandit High/Medium Issues == 0",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "metric": "Pylint Score >= 9.0",
+      "actual": 10.0,
+      "threshold": 9.0,
+      "passed": true
+    }
+  ]
+}

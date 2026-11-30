@@ -1,0 +1,79 @@
+{
+  "run_label": "Run #3 — Hotfix Verified & Deployed",
+  "intentional_bug": false,
+  "overall_status": "SUCCESS",
+  "total_duration_ms": 2542.3,
+  "quality_gate": {
+    "quality_gate_status": "PASSED",
+    "total_tests": 15,
+    "failed_tests": 0,
+    "coverage_percent": 98.61,
+    "pylint_score": 10.0,
+    "ruff_errors": 0,
+    "security_issues": 0,
+    "checks": [
+      {
+        "metric": "Unit Test Failures == 0",
+        "actual": 0,
+        "threshold": 0,
+        "passed": true
+      },
+      {
+        "metric": "Test Coverage >= 85%",
+        "actual": 98.61,
+        "threshold": 85.0,
+        "passed": true
+      },
+      {
+        "metric": "Ruff Linter Errors == 0",
+        "actual": 0,
+        "threshold": 0,
+        "passed": true
+      },
+      {
+        "metric": "Bandit High/Medium Issues == 0",
+        "actual": 0,
+        "threshold": 0,
+        "passed": true
+      },
+      {
+        "metric": "Pylint Score >= 9.0",
+        "actual": 10.0,
+        "threshold": 9.0,
+        "passed": true
+      }
+    ]
+  },
+  "stages": [
+    {
+      "stage": "1. Build Stage",
+      "status": "SUCCESS",
+      "duration_ms": 129.3,
+      "log": "Compiled logistics_cicd & tests bytecode successfully (0 syntax errors)."
+    },
+    {
+      "stage": "2. Unit Test & Coverage Stage",
+      "status": "SUCCESS",
+      "duration_ms": 783.2,
+      "log": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- /Users/market/Desktop/4 курс /АИиО/лабка/№6 ЛАБ/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/market/Desktop/4 курс /АИиО/лабка/№14 ЛАБ\nconfigfile: pytest.ini\ntestpaths: tests\nplugins: cov-7.1.0, platformdirs-4.13.5\ncollecting ... collected 15 items\n\ntests/test_unit_logistics.py::test_01_health_status PASSED               [  6%]\ntests/test_unit_logistics.py::test_02_distance_almaty_astana PASSED      [ 13%]\ntests/test_unit_logistics.py::test_03_distance_same_city_error PASSED    [ 20%]\ntests/test_unit_logistics.py::test_04_distance_unknown_city_error PASSED [ 26%]\ntests/test_unit_logistics.py::test_05_validate_weight_boundaries PASSED  [ 33%]\ntests/test_unit_logistics.py::test_06_validate_weight_invalid PASSED     [ 40%]\ntests/test_unit_logistics.py::test_07_shipping_price_standard PASSED     [ 46%]\ntests/test_unit_logistics.py::test_08_shipping_price_express PASSED      [ 53%]\ntests/test_unit_logistics.py::test_09_shipping_price_with_promo PASSED   [ 60%]\ntests/test_unit_logistics.py::test_10_shipping_price_invalid_tariff_and_promo PASSED [ 66%]\ntests/test_unit_logistics.py::test_11_tracking_number_generation_and_validation PASSED [ 73%]\ntests/test_unit_logistics.py::test_12_create_shipment_success PASSED     [ 80%]\ntests/test_unit_logistics.py::test_13_create_shipment_invalid_email PASSED [ 86%]\ntests/test_unit_logistics.py::test_14_status_transition_lifecycle PASSED [ 93%]\ntests/test_unit_logistics.py::test_15_vat_invoice_calculation PASSED     [100%]\n\n- generated xml file: /Users/market/Desktop/4 курс /АИиО/лабка/№14 ЛАБ/ci_artifacts/junit_report.xml -\n================================ tests coverage ================================\n_______________ coverage: platform darwin, python 3.14.6-final-0 _______________\n\nName                         Stmts   Miss  Cover   Missing\n----------------------------------------------------------\nlogistics_cicd/__init__.py       2      0   100%\nlogistics_cicd/service.py       70      1    99%   63\n----------------------------------------------------------\nTOTAL                           72      1    99%\nCoverage XML written to file /Users/market/Desktop/4 курс /АИиО/лабка/№14 ЛАБ/ci_artifacts/coverage.xml\nCoverage JSON written to file /Users/market/Desktop/4 курс /АИиО/лабка/№14 ЛАБ/ci_artifacts/coverage.json\n============================== 15 passed in 0.15s =============================="
+    },
+    {
+      "stage": "3. Static Analysis Stage",
+      "status": "SUCCESS",
+      "duration_ms": 1628.0,
+      "log": "[Ruff] exit=0: All checks passed!\n[Bandit] AST security scan saved to ci_artifacts/bandit_report.json (exit=0)\n[Pylint] Score: 10.0/10.0"
+    },
+    {
+      "stage": "4. Quality Gate Stage",
+      "status": "SUCCESS",
+      "duration_ms": 1.7,
+      "log": "{\n  \"quality_gate_status\": \"PASSED\",\n  \"total_tests\": 15,\n  \"failed_tests\": 0,\n  \"coverage_percent\": 98.61,\n  \"pylint_score\": 10.0,\n  \"ruff_errors\": 0,\n  \"security_issues\": 0,\n  \"checks\": [\n    {\n      \"metric\": \"Unit Test Failures == 0\",\n      \"actual\": 0,\n      \"threshold\": 0,\n      \"passed\": true\n    },\n    {\n      \"metric\": \"Test Coverage >= 85%\",\n      \"actual\": 98.61,\n      \"threshold\": 85.0,\n      \"passed\": true\n    },\n    {\n      \"metric\": \"Ruff Linter Errors == 0\",\n      \"actual\": 0,\n      \"threshold\": 0,\n      \"passed\": true\n    },\n    {\n      \"metric\": \"Bandit High/Medium Issues == 0\",\n      \"actual\": 0,\n      \"threshold\": 0,\n      \"passed\": true\n    },\n    {\n      \"metric\": \"Pylint Score >= 9.0\",\n      \"actual\": 10.0,\n      \"threshold\": 9.0,\n      \"passed\": true\n    }\n  ]\n}"
+    },
+    {
+      "stage": "5. Deploy Stage (Staging)",
+      "status": "SUCCESS",
+      "duration_ms": 12.0,
+      "log": "Quality Gate PASSED -> Artifact deployed to LogisticsApp Staging environment."
+    }
+  ]
+}
