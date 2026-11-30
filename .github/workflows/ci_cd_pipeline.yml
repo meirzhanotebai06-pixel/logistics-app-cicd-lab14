@@ -1,0 +1,93 @@
+# Тапсырма 5, 6, 7, 8, 9, 10, 17, 18: GitHub Actions CI/CD Workflow файлы
+name: LogisticsApp CI/CD & Continuous Testing
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: 1. Build Stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Compile source & verify package
+        run: python -m compileall -q logistics_cicd tests
+
+  test_and_coverage:
+    name: 2. Test & Coverage Stage
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run Unit Tests with Coverage & JUnit XML
+        run: |
+          mkdir -p ci_artifacts
+          pytest -v --junitxml=ci_artifacts/junit_report.xml \
+            --cov=logistics_cicd \
+            --cov-report=xml:ci_artifacts/coverage.xml \
+            --cov-report=json:ci_artifacts/coverage.json \
+            --cov-fail-under=85
+      - name: Upload Test & Coverage Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logistics-test-artifacts
+          path: ci_artifacts/
+
+  static_analysis:
+    name: 3. Static Analysis Stage (Ruff, Bandit, Pylint, Sonar)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run Ruff Linter
+        run: ruff check logistics_cicd tests
+      - name: Run Bandit Security AST Scan
+        run: |
+          mkdir -p ci_artifacts
+          bandit -r logistics_cicd -f json -o ci_artifacts/bandit_report.json
+      - name: Run Pylint Code Quality Check
+        run: pylint logistics_cicd --fail-under=9.0
+
+  quality_gate:
+    name: 4. Quality Gate Evaluation
+    needs: [test_and_coverage, static_analysis]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: logistics-test-artifacts
+          path: ci_artifacts/
+      - name: Verify Quality Gate Thresholds
+        run: python ci_engine/quality_gate.py
+
+  deploy:
+    name: 5. Continuous Deployment (Staging)
+    needs: quality_gate
+    if: github.ref == 'refs/heads/main' && success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy verified package to Staging environment
+        run: echo "Deployed LogisticsApp release successfully after passing Quality Gate!"
