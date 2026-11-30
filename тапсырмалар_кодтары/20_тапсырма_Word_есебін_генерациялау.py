@@ -181,7 +181,7 @@ def build_document() -> Path:
     add_heading_centered(doc, "1. Git репозиторийін құру, Unit Test және тәуелділіктерді дайындау")
     add_body_paragraph(
         doc,
-        "1–4 тапсырмалар аясында LogisticsApp жобасы үшін локалды Git репозиторийі (main бұтағы) және қашықтағы bare-репозиторий (remote_origin.git) құрылып, бастапқы код git push -u origin main командасымен жүктелді. Жобаның бизнес-логикасы logistics_cicd/service.py модулінде іске асырылды, ал тәуелділіктер requirements.txt файлында (pytest, pytest-cov, coverage, ruff, pylint, bandit) бекітілді.",
+        "1–4 тапсырмалар аясында LogisticsApp жобасы үшін GitHub платформасында https://github.com/meirzhanotebai06-pixel/logistics-app-cicd-lab14 репозиторийі (main бұтағы) құрылып, бастапқы код git push -u origin main командасымен жүктелді. Жобаның бизнес-логикасы logistics_cicd/service.py модулінде іске асырылды, ал тәуелділіктер requirements.txt файлында (pytest, pytest-cov, coverage, ruff, pylint, bandit) бекітілді.",
     )
     add_body_paragraph(
         doc,

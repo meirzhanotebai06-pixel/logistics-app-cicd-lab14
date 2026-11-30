@@ -58,8 +58,8 @@ class LogisticsCICDService:
         dist = self.get_distance(origin, destination)
         base_price = 1000.0 + (dist * 1.2) + (weight_kg * TARIFF_MULTIPLIERS[tariff])
 
-        # Тапсырма 13: Әдейі жасалған тест қатесі (GitHub Actions Failed Pipeline демонстрациясы)
-        if tariff == "express":
+        # Тапсырма 13: Әдейі жасалған тест қатесі (Pipeline Failure демонстрациясы үшін)
+        if self.simulate_defect and tariff == "express":
             base_price = 0.0
 
         if promo_code:
